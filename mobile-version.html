@@ -1,0 +1,1437 @@
+<!--
+================================================================================
+  VERSIÓN MÓVIL — Pablo Verdú Mira / Automatizo tu empresa con IA
+  -----------------------------------------------------------------------------
+  Cómo usar en Elementor + Astra:
+  1. En cada sección de tu web (Hero, Marquee, Problema, CTA, Solución, Pricing)
+     duplica la sección y configura la ORIGINAL como "Ocultar en móvil"
+     (icono del móvil tachado en la pestaña Avanzado > Responsive).
+  2. Añade una sección nueva en blanco, dentro mete un widget "HTML"
+     y pega EL BLOQUE CORRESPONDIENTE de este archivo (entre los comentarios
+     "INICIO" y "FIN" de cada sección).
+  3. Configura esa sección nueva como "Ocultar en escritorio" y "Ocultar en tablet".
+  4. Repite para cada bloque.
+
+  El header y el footer NO se tocan: los gestiona Astra.
+
+  Todas las clases llevan el prefijo `mv-` (mobile version) para no chocar
+  con tus estilos actuales de desktop/tablet.
+================================================================================
+-->
+
+<!--
+================================================================================
+  ESTILOS BASE COMUNES — Pega esto UNA sola vez en un widget HTML al principio
+  (puede ir en el primer bloque del Hero, antes del <section>).
+  O mejor: en Elementor > Configuración del sitio > CSS personalizado.
+================================================================================
+-->
+<style>
+  /* ── Variables globales móvil ── */
+  :root {
+    --mv-bg:        #f8f8fc;
+    --mv-bg-2:      #F8F7FF;
+    --mv-card:      #ffffff;
+    --mv-txt:       #0f0f1a;
+    --mv-txt-2:     #555568;
+    --mv-muted:     #6b6b8a;
+    --mv-accent:    #5b3ef5;
+    --mv-accent-2:  #7c5cfc;
+    --mv-accent-3:  #9d84ff;
+    --mv-amber-bg:  #FEF3C7;
+    --mv-amber-bd:  #FDE68A;
+    --mv-amber-tx:  #92400E;
+    --mv-pill-tx:   #2E7D32;
+    --mv-shadow-sm: 0 6px 18px rgba(91, 62, 245, 0.08);
+    --mv-shadow-md: 0 12px 30px rgba(91, 62, 245, 0.12);
+    --mv-shadow-lg: 0 20px 50px rgba(91, 62, 245, 0.18);
+    --mv-radius:    20px;
+    --mv-font:      'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* ── Reset suave (solo afecta a clases mv-) ── */
+  .mv-section,
+  .mv-section *,
+  .mv-section *::before,
+  .mv-section *::after {
+    box-sizing: border-box;
+  }
+  .mv-section {
+    font-family: var(--mv-font);
+    color: var(--mv-txt);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── Animación universal "reveal" ── */
+  .mv-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .mv-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mv-reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<!--
+================================================================================
+  1) HERO — versión móvil sin la escena 3D
+  Animaciones: fade-up escalonado en headline, párrafo y botones.
+  Decoración: badge "Automatización con IA" + sutil halo de color.
+================================================================================
+-->
+<section class="mv-section mv-hero">
+  <div class="mv-hero__decor" aria-hidden="true">
+    <div class="mv-hero__glow"></div>
+    <div class="mv-hero__dots"></div>
+  </div>
+
+  <div class="mv-hero__inner">
+    <span class="mv-hero__badge mv-reveal" data-delay="0">
+      <span class="mv-hero__badge-dot"></span>
+      Automatización con IA
+    </span>
+
+    <h1 class="mv-hero__title mv-reveal" data-delay="120">
+      Automatizo tu empresa con IA.
+      <span class="mv-hero__title-accent">Tú céntrate en crecer.</span>
+    </h1>
+
+    <p class="mv-hero__sub mv-reveal" data-delay="240">
+      Implemento automatizaciones y agentes de IA en tu negocio para que elimines tareas repetitivas, reduzcas errores y escales sin contratar más personas.
+    </p>
+
+    <div class="mv-hero__cta mv-reveal" data-delay="360">
+      <a href="#contacto" class="mv-btn mv-btn--primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l2.09 6.26L20 10l-5.91 1.74L12 18l-2.09-6.26L4 10l5.91-1.74L12 2z" fill="#fff"/>
+        </svg>
+        Solicitar auditoría
+      </a>
+      <a href="#como-funciona" class="mv-btn mv-btn--ghost">
+        <span class="mv-btn__play">
+          <svg width="9" height="10" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+            <path d="M1 1l8 5-8 5V1z" fill="#fff"/>
+          </svg>
+        </span>
+        Ver cómo funciona
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mv-hero {
+    background: var(--mv-bg);
+    padding: 56px 22px 48px;
+    text-align: center;
+  }
+  .mv-hero__inner { position: relative; z-index: 2; }
+
+  /* Decoración sutil de fondo */
+  .mv-hero__decor { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .mv-hero__glow {
+    position: absolute;
+    top: 35%; left: 50%;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(91,62,245,0.18) 0%, rgba(91,62,245,0) 65%);
+    transform: translate(-50%, -50%);
+    filter: blur(40px);
+    animation: mv-hero-glow 7s ease-in-out infinite;
+  }
+  .mv-hero__dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(91,62,245,0.10) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 70%);
+    opacity: 0.55;
+  }
+  @keyframes mv-hero-glow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+    50%      { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+
+  .mv-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid rgba(91,62,245,0.18);
+    color: var(--mv-accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    margin-bottom: 22px;
+    box-shadow: var(--mv-shadow-sm);
+  }
+  .mv-hero__badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--mv-accent);
+    box-shadow: 0 0 0 0 rgba(91,62,245,0.6);
+    animation: mv-hero-pulse 2s ease-out infinite;
+  }
+  @keyframes mv-hero-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(91,62,245,0.55); }
+    70%  { box-shadow: 0 0 0 10px rgba(91,62,245,0); }
+    100% { box-shadow: 0 0 0 0 rgba(91,62,245,0); }
+  }
+
+  .mv-hero__title {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--mv-txt);
+    margin: 0 auto 18px;
+    max-width: 22ch;
+  }
+  .mv-hero__title-accent {
+    display: block;
+    color: var(--mv-accent);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .mv-hero__sub {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--mv-txt-2);
+    max-width: 38ch;
+    margin: 0 auto 30px;
+  }
+
+  .mv-hero__cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  /* Botones reutilizables */
+  .mv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 24px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.23,1,0.32,1),
+                box-shadow 0.25s cubic-bezier(0.23,1,0.32,1),
+                background 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mv-btn--primary {
+    background: var(--mv-accent);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(91,62,245,0.32);
+  }
+  .mv-btn--primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 6px 14px rgba(91,62,245,0.28);
+  }
+  .mv-btn--ghost {
+    background: #fff;
+    color: var(--mv-txt);
+    border: 1.5px solid #e6e6f2;
+  }
+  .mv-btn--ghost:active {
+    transform: translateY(1px);
+    background: #f3f3fb;
+  }
+  .mv-btn__play {
+    width: 22px; height: 22px;
+    background: var(--mv-accent);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 2px;
+  }
+</style>
+
+<!--
+================================================================================
+  2) MARQUEE — Carrusel de herramientas (derecha → izquierda)
+  Herramientas: Google Sheets, Airtable, OpenAI, Notion, Make, n8n, Anthropic, Zapier
+================================================================================
+-->
+<section class="mv-section mv-marquee">
+  <h2 class="mv-marquee__title mv-reveal">usamos miles de herramientas</h2>
+
+  <div class="mv-marquee__viewport">
+    <div class="mv-marquee__track">
+      <!-- Set 1 -->
+      <div class="mv-pill"><img src="https://ssl.gstatic.com/docs/spreadsheets/favicon3.ico" alt="Google Sheets"><span>Google Sheets</span></div>
+      <div class="mv-pill"><img src="https://www.airtable.com/favicon.ico" alt="Airtable"><span>Airtable</span></div>
+      <div class="mv-pill"><img src="https://openai.com/favicon.ico" alt="OpenAI"><span>OpenAI</span></div>
+      <div class="mv-pill"><img src="https://www.notion.so/images/favicon.ico" alt="Notion"><span>Notion</span></div>
+      <div class="mv-pill"><img src="https://www.make.com/favicon.ico" alt="Make"><span>Make</span></div>
+      <div class="mv-pill"><img src="https://n8n.io/favicon.ico" alt="n8n"><span>n8n</span></div>
+      <div class="mv-pill"><img src="https://www.anthropic.com/favicon.ico" alt="Anthropic"><span>Anthropic</span></div>
+      <div class="mv-pill"><img src="https://zapier.com/favicon.ico" alt="Zapier"><span>Zapier</span></div>
+
+      <!-- Set 2 (duplicado para loop infinito sin saltos) -->
+      <div class="mv-pill" aria-hidden="true"><img src="https://ssl.gstatic.com/docs/spreadsheets/favicon3.ico" alt=""><span>Google Sheets</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://www.airtable.com/favicon.ico" alt=""><span>Airtable</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://openai.com/favicon.ico" alt=""><span>OpenAI</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://www.notion.so/images/favicon.ico" alt=""><span>Notion</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://www.make.com/favicon.ico" alt=""><span>Make</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://n8n.io/favicon.ico" alt=""><span>n8n</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://www.anthropic.com/favicon.ico" alt=""><span>Anthropic</span></div>
+      <div class="mv-pill" aria-hidden="true"><img src="https://zapier.com/favicon.ico" alt=""><span>Zapier</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mv-marquee {
+    background: var(--mv-bg);
+    padding: 30px 0 50px;
+    text-align: center;
+  }
+  .mv-marquee__title {
+    color: #88889a;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 22px 22px;
+    opacity: 0.85;
+  }
+  .mv-marquee__viewport {
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mv-marquee__track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    padding: 8px 0;
+    animation: mv-marquee-scroll 28s linear infinite;
+    will-change: transform;
+  }
+  @keyframes mv-marquee-scroll {
+    from { transform: translate3d(0,0,0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .mv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.04);
+    border-radius: 14px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 12px rgba(91,62,245,0.06);
+    flex-shrink: 0;
+  }
+  .mv-pill img {
+    width: 22px; height: 22px; object-fit: contain;
+  }
+  .mv-pill span {
+    color: var(--mv-txt);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mv-marquee__track { animation: none; }
+  }
+</style>
+
+<!--
+================================================================================
+  3) EL PROBLEMA — Stats con contadores + bloque "Sabemos lo que te preocupa"
+================================================================================
+-->
+<section class="mv-section mv-problem">
+  <div class="mv-problem__bg" aria-hidden="true"></div>
+
+  <div class="mv-problem__container">
+
+    <div class="mv-problem__header">
+      <span class="mv-problem__eyebrow mv-reveal">— El Problema —</span>
+      <h2 class="mv-problem__h2 mv-reveal" data-delay="100">
+        ¿Cuántas horas llevas esta semana
+        <span class="mv-problem__h2-accent">haciendo trabajo que podría hacer una IA?</span>
+      </h2>
+      <p class="mv-problem__intro mv-reveal" data-delay="200">
+        La mayoría de dueños de negocio llegan al viernes agotados de trabajo operativo que no hace crecer la empresa. No es falta de ganas — es falta de automatización.
+      </p>
+    </div>
+
+    <div class="mv-problem__stats">
+
+      <div class="mv-problem__stat mv-reveal" data-delay="120">
+        <div class="mv-problem__stat-icon">
+          <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+            <circle cx="13" cy="13" r="10.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13 7.5v6l4 2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="mv-problem__stat-num" data-target="73" data-suffix="%">0%</div>
+        <p class="mv-problem__stat-label">de horas al día</p>
+        <p class="mv-problem__stat-desc">La mayoría de dueños de negocio dedican más de 3 horas diarias a tareas que podría hacer una IA.</p>
+      </div>
+
+      <div class="mv-problem__stat mv-reveal" data-delay="200">
+        <div class="mv-problem__stat-icon">
+          <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+            <rect x="3" y="5" width="20" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 13h10M8 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M16 8.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="mv-problem__stat-num" data-target="3800" data-prefix="€" data-thousands="true">€0</div>
+        <p class="mv-problem__stat-label">coste mensual</p>
+        <p class="mv-problem__stat-desc">Es el coste mensual medio de no automatizar en tiempo de trabajo manual innecesario.</p>
+      </div>
+
+      <div class="mv-problem__stat mv-reveal" data-delay="280">
+        <div class="mv-problem__stat-icon">
+          <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+            <path d="M3.5 21L11 9.5l4.5 5.5 3.5-3.5L23 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="21.5" cy="6" r="3" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="mv-problem__stat-num mv-problem__stat-num--static">1 de 5</div>
+        <p class="mv-problem__stat-label">empresas en España</p>
+        <p class="mv-problem__stat-desc">Ha automatizado algún proceso con IA — el resto pierde terreno cada trimestre.</p>
+      </div>
+
+    </div>
+
+    <div class="mv-problem__fears mv-reveal" data-delay="160">
+      <h3 class="mv-problem__fears-title">Sabemos lo que te preocupa</h3>
+      <div class="mv-problem__fears-pills">
+        <span class="mv-fear-pill">⚠️ ¿Lo necesito de verdad?</span>
+        <span class="mv-fear-pill">⚠️ ¿Es este el experto correcto?</span>
+        <span class="mv-fear-pill">⚠️ ¿Y si pierdo dinero?</span>
+        <span class="mv-fear-pill">⚠️ ¿Y si sale mal?</span>
+      </div>
+      <p class="mv-problem__fears-note">
+        Todas esas preguntas tienen respuesta. Por eso la auditoría es gratuita — para que veas exactamente lo que puedes automatizar antes de comprometerte con nada.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .mv-problem {
+    background: var(--mv-bg-2);
+    padding: 64px 0 56px;
+  }
+  .mv-problem__bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(91,63,232,0.06) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+    pointer-events: none;
+  }
+  .mv-problem__container {
+    position: relative; z-index: 1;
+    padding: 0 22px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .mv-problem__header { text-align: center; margin-bottom: 36px; }
+  .mv-problem__eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mv-accent);
+    margin-bottom: 16px;
+  }
+  .mv-problem__h2 {
+    font-size: clamp(1.65rem, 6.4vw, 2rem);
+    font-weight: 800;
+    color: var(--mv-txt);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+  .mv-problem__h2-accent { color: var(--mv-accent); display: block; margin-top: 4px; }
+  .mv-problem__intro {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--mv-muted);
+  }
+
+  .mv-problem__stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .mv-problem__stat {
+    background: var(--mv-card);
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: var(--mv-shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .mv-problem__stat::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--mv-accent), var(--mv-accent-2));
+    border-radius: 18px 18px 0 0;
+  }
+  .mv-problem__stat:active { transform: translateY(-2px); box-shadow: var(--mv-shadow-md); }
+
+  .mv-problem__stat-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #EDE9FB, #F5F3FF);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--mv-accent);
+    margin-bottom: 14px;
+    box-shadow: 3px 3px 8px rgba(91,63,232,0.10), -2px -2px 6px rgba(255,255,255,0.9);
+  }
+  .mv-problem__stat-num {
+    font-size: clamp(2.3rem, 10vw, 2.8rem);
+    font-weight: 900;
+    color: var(--mv-accent);
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .mv-problem__stat-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--mv-accent-2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+  .mv-problem__stat-desc {
+    font-size: 0.88rem;
+    color: var(--mv-muted);
+    line-height: 1.55;
+  }
+
+  .mv-problem__fears {
+    background: var(--mv-card);
+    border-radius: 22px;
+    padding: 28px 22px;
+    box-shadow: var(--mv-shadow-sm);
+    text-align: center;
+  }
+  .mv-problem__fears-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--mv-txt);
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+  }
+  .mv-problem__fears-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .mv-fear-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--mv-amber-bg);
+    border: 1px solid var(--mv-amber-bd);
+    color: var(--mv-amber-tx);
+    border-radius: 99px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .mv-problem__fears-note {
+    font-size: 0.85rem;
+    color: var(--mv-muted);
+    line-height: 1.65;
+    padding: 0 4px;
+  }
+</style>
+
+<!--
+================================================================================
+  4) CTA "Llevas meses perdiendo dinero" + Testimonios
+================================================================================
+-->
+<section class="mv-section mv-loss">
+  <div class="mv-loss__glow" aria-hidden="true"></div>
+
+  <div class="mv-loss__container">
+
+    <div class="mv-loss__card mv-reveal">
+      <h3 class="mv-loss__h3">
+        Llevas meses perdiendo dinero.<br>
+        Aún no sabes <span class="mv-loss__accent">cuánto</span>.
+      </h3>
+      <p class="mv-loss__sub">
+        En 90 segundos tendrás tu número exacto, personalizado para tu negocio.
+      </p>
+
+      <a href="/calculadora-roi" class="mv-btn mv-btn--primary mv-loss__btn">
+        <svg class="mv-loss__btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+          <line x1="15" y1="3" x2="15" y2="21"></line>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="3" y1="15" x2="21" y2="15"></line>
+        </svg>
+        Ver cuánto pierdo yo
+        <svg class="mv-loss__btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+
+      <p class="mv-loss__proof">
+        <span class="mv-loss__proof-icon">🏢</span>
+        +1.200 empresas ya calcularon su coste
+      </p>
+      <p class="mv-loss__friction">
+        Análisis personalizado · 100% confidencial · Sin compromisos
+      </p>
+    </div>
+
+    <h4 class="mv-loss__title mv-reveal">Empresas que ya recuperaron el control</h4>
+
+    <div class="mv-loss__testis">
+      <article class="mv-testi mv-reveal" data-delay="100">
+        <div class="mv-testi__stars">★★★★★</div>
+        <p class="mv-testi__quote">"Recuperamos 15 horas semanales. Ahora mi equipo se enfoca en estrategia, no en tareas repetitivas."</p>
+        <div class="mv-testi__author">
+          <div class="mv-testi__avatar">CR</div>
+          <div>
+            <p class="mv-testi__name">Carlos Ruiz</p>
+            <p class="mv-testi__company">CEO, E-commerce</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mv-testi mv-reveal" data-delay="200">
+        <div class="mv-testi__stars">★★★★★</div>
+        <p class="mv-testi__quote">"Cero errores manuales. El margen aumentó un 18% en el primer trimestre. Fue inmediato."</p>
+        <div class="mv-testi__author">
+          <div class="mv-testi__avatar">LM</div>
+          <div>
+            <p class="mv-testi__name">Laura Martínez</p>
+            <p class="mv-testi__company">Directora, Agencia Digital</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mv-testi mv-reveal" data-delay="300">
+        <div class="mv-testi__stars">★★★★★</div>
+        <p class="mv-testi__quote">"Triplicamos la capacidad sin contratar. El equipo está más motivado y productivo que nunca."</p>
+        <div class="mv-testi__author">
+          <div class="mv-testi__avatar">JG</div>
+          <div>
+            <p class="mv-testi__name">Javier García</p>
+            <p class="mv-testi__company">Gerente Ops, Consultoría</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .mv-loss {
+    background: #F4F4FF;
+    padding: 56px 0;
+  }
+  .mv-loss__glow {
+    position: absolute;
+    width: 320px; height: 320px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(124,92,252,0.16) 0%, rgba(124,92,252,0) 70%);
+    filter: blur(35px);
+    animation: mv-loss-glow 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes mv-loss-glow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50%      { transform: translate(-50%, -50%) scale(1.15); opacity: 0.95; }
+  }
+  .mv-loss__container {
+    position: relative; z-index: 1;
+    padding: 0 22px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .mv-loss__card {
+    background: #fff;
+    border: 1px solid rgba(124,92,252,0.18);
+    border-radius: 20px;
+    padding: 30px 24px;
+    box-shadow: 0 10px 36px rgba(124,92,252,0.12);
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .mv-loss__h3 {
+    font-family: 'Playfair Display', 'Inter', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    color: var(--mv-txt);
+  }
+  .mv-loss__accent { color: var(--mv-accent-2); }
+  .mv-loss__sub {
+    font-size: 0.88rem;
+    color: var(--mv-muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .mv-loss__btn {
+    width: 100%;
+    background: var(--mv-accent-2);
+    box-shadow: 0 10px 24px rgba(124,92,252,0.32);
+    position: relative;
+    overflow: hidden;
+  }
+  .mv-loss__btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    animation: mv-shimmer 3.2s infinite;
+  }
+  @keyframes mv-shimmer {
+    0%   { left: -100%; }
+    60%  { left: 100%; }
+    100% { left: 100%; }
+  }
+  .mv-loss__btn-icon { animation: mv-icon-pulse 2.2s ease-in-out infinite; }
+  @keyframes mv-icon-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+  }
+  .mv-loss__btn-arrow { transition: transform 0.25s ease; }
+  .mv-loss__btn:active .mv-loss__btn-arrow { transform: translateX(4px); }
+
+  .mv-loss__proof {
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: var(--mv-muted);
+    font-weight: 500;
+  }
+  .mv-loss__proof-icon { animation: mv-icon-bounce 2s ease-in-out infinite; display: inline-block; }
+  @keyframes mv-icon-bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2px); }
+  }
+  .mv-loss__friction {
+    margin-top: 6px;
+    font-size: 0.74rem;
+    color: var(--mv-muted);
+    opacity: 0.85;
+  }
+
+  .mv-loss__title {
+    font-family: 'Playfair Display', 'Inter', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 18px;
+    color: var(--mv-txt);
+  }
+
+  .mv-loss__testis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .mv-testi {
+    background: #fff;
+    border: 1px solid rgba(124,92,252,0.18);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 4px 14px rgba(124,92,252,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .mv-testi:active {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(124,92,252,0.14);
+  }
+  .mv-testi__stars {
+    color: #FCD34D;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .mv-testi__quote {
+    font-size: 0.86rem;
+    color: var(--mv-txt);
+    line-height: 1.55;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .mv-testi__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(124,92,252,0.12);
+  }
+  .mv-testi__avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mv-accent-2), var(--mv-accent));
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .mv-testi__name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mv-txt);
+  }
+  .mv-testi__company {
+    font-size: 0.72rem;
+    color: var(--mv-muted);
+    font-weight: 500;
+  }
+</style>
+
+<!--
+================================================================================
+  5) LA SOLUCIÓN — 3 pasos + pills de garantía + CTA final
+================================================================================
+-->
+<section class="mv-section mv-solution">
+  <div class="mv-solution__container">
+
+    <div class="mv-eyebrow-row mv-reveal">
+      <span class="mv-eyebrow-line"></span>
+      <span class="mv-solution__eyebrow">LA SOLUCIÓN</span>
+      <span class="mv-eyebrow-line"></span>
+    </div>
+
+    <h2 class="mv-solution__h2 mv-reveal" data-delay="100">
+      Nosotros lo hacemos. Tú <span class="mv-solution__h2-grad">recuperas el control.</span>
+    </h2>
+    <p class="mv-solution__sub mv-reveal" data-delay="200">
+      No instalamos herramientas genéricas. Diseñamos el sistema que libera a tu equipo para que tú vuelvas a dirigir el crecimiento.
+    </p>
+
+    <div class="mv-solution__steps">
+
+      <article class="mv-step mv-reveal" data-delay="120">
+        <div class="mv-step__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <span class="mv-step__num">01 / ANÁLISIS</span>
+        <h3 class="mv-step__h3">Entendemos tu negocio</h3>
+        <p class="mv-step__p">Te mandamos unas preguntas por email para mapear tus procesos, detectar dónde se pierde más tiempo y dinero, y entender qué tiene sentido automatizar primero.</p>
+      </article>
+
+      <article class="mv-step mv-reveal" data-delay="200">
+        <div class="mv-step__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <span class="mv-step__num">02 / SISTEMA</span>
+        <h3 class="mv-step__h3">Diseñamos tu sistema</h3>
+        <p class="mv-step__p">Creamos un sistema de automatización personalizado para tu negocio. Sin soluciones genéricas. Sin que tengas que tocar nada técnico.</p>
+      </article>
+
+      <article class="mv-step mv-reveal" data-delay="280">
+        <div class="mv-step__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <span class="mv-step__num">03 / SOPORTE</span>
+        <h3 class="mv-step__h3">Mantenimiento experto</h3>
+        <p class="mv-step__p">Nos aseguramos de que funcione siempre. Si algo cambia o falla, lo resolvemos. Tu sistema mejora y escala con el tiempo.</p>
+      </article>
+
+    </div>
+
+    <div class="mv-solution__pills">
+      <span class="mv-gpill mv-reveal" data-delay="100"><span class="mv-gpill__check">✓</span> Honestidad total: si no te beneficia, te lo decimos</span>
+      <span class="mv-gpill mv-reveal" data-delay="160"><span class="mv-gpill__check">✓</span> Experiencia real en múltiples sectores</span>
+      <span class="mv-gpill mv-reveal" data-delay="220"><span class="mv-gpill__check">✓</span> Resultados medibles desde el primer mes</span>
+      <span class="mv-gpill mv-reveal" data-delay="280"><span class="mv-gpill__check">✓</span> Soporte técnico incluido siempre</span>
+    </div>
+
+    <div class="mv-solution__cta mv-reveal">
+      <h3 class="mv-solution__cta-h3">¿Listo para recuperar tu tiempo?</h3>
+      <a href="mailto:hola@pabloverdumira.com" class="mv-btn mv-btn--primary mv-solution__cta-btn">
+        automatiza tu negocio ya
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <span class="mv-solution__cta-mute">Sin llamadas. Sin compromisos. Solo unas preguntas por email.</span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .mv-solution {
+    background: var(--mv-bg);
+    padding: 64px 0 56px;
+  }
+  .mv-solution__container {
+    padding: 0 22px;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .mv-eyebrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .mv-eyebrow-line {
+    height: 1px; width: 30px;
+    background: var(--mv-accent);
+    opacity: 0.4;
+  }
+  .mv-solution__eyebrow {
+    color: var(--mv-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .mv-solution__h2 {
+    font-size: clamp(1.65rem, 6.4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .mv-solution__h2-grad {
+    background: linear-gradient(90deg, var(--mv-accent-2), var(--mv-accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
+  }
+  .mv-solution__sub {
+    color: var(--mv-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .mv-solution__steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+  .mv-step {
+    background: #fff;
+    border-radius: 20px;
+    padding: 26px 22px;
+    border: 1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.165,0.84,0.44,1),
+                box-shadow 0.35s cubic-bezier(0.165,0.84,0.44,1);
+  }
+  .mv-step::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--mv-accent-2);
+    transform: scaleX(0.65);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .mv-step:active::before { transform: scaleX(1); }
+  .mv-step:active {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(124,92,252,0.12);
+  }
+  .mv-step__icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: rgba(124,92,252,0.10);
+    color: var(--mv-accent-2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .mv-step__num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--mv-accent-2);
+    opacity: 0.55;
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0.05em;
+  }
+  .mv-step__h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+    color: var(--mv-txt);
+  }
+  .mv-step__p {
+    color: var(--mv-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .mv-solution__pills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .mv-gpill {
+    background: #fff;
+    color: var(--mv-pill-tx);
+    padding: 12px 16px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid rgba(46,125,50,0.12);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    line-height: 1.3;
+  }
+  .mv-gpill__check {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #2E7D32;
+    color: #fff;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .mv-solution__cta {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,0,0,0.04);
+    border-radius: 24px;
+    padding: 34px 22px;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  .mv-solution__cta-h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 22px;
+    letter-spacing: -0.025em;
+    color: var(--mv-txt);
+  }
+  .mv-solution__cta-btn {
+    width: 100%;
+    padding: 17px 24px;
+    font-size: 0.95rem;
+  }
+  .mv-solution__cta-mute {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--mv-muted);
+    opacity: 0.85;
+  }
+</style>
+
+<!--
+================================================================================
+  6) PRICING — Servicio principal + Add-on mantenimiento
+================================================================================
+-->
+<section class="mv-section mv-pricing">
+  <div class="mv-pricing__container">
+
+    <div class="mv-eyebrow-row mv-reveal">
+      <span class="mv-eyebrow-line"></span>
+      <span class="mv-pricing__eyebrow">EL SERVICIO</span>
+      <span class="mv-eyebrow-line"></span>
+    </div>
+
+    <h2 class="mv-pricing__h2 mv-reveal" data-delay="100">
+      Un sistema hecho para <span class="mv-pricing__h2-accent">tu negocio.</span> No para el de al lado.
+    </h2>
+    <p class="mv-pricing__sub mv-reveal" data-delay="200">
+      No vendemos plantillas ni soluciones genéricas. Analizamos cómo trabajas, eliminamos lo que sobra y construimos un sistema que funciona exactamente para ti.
+    </p>
+
+    <div class="mv-pricing__cards">
+
+      <article class="mv-price-card mv-price-card--main mv-reveal" data-delay="100">
+        <span class="mv-price-card__tag">AUTOMATIZACIÓN DE TU NEGOCIO</span>
+        <p class="mv-price-card__desc">
+          Tomamos tus procesos actuales, los mapeamos y construimos un sistema que hace el trabajo repetitivo sin que tengas que tocarlo.
+        </p>
+
+        <span class="mv-price-card__label">INVERSIÓN</span>
+        <div class="mv-price-card__price">Desde 500€</div>
+        <span class="mv-price-card__sub">Precio final tras conocer tu negocio. Sin sorpresas, sin letra pequeña.</span>
+
+        <ul class="mv-price-card__list">
+          <li><span class="mv-price-card__check">✓</span> Análisis completo de tus procesos</li>
+          <li><span class="mv-price-card__check">✓</span> Diseño del sistema a medida</li>
+          <li><span class="mv-price-card__check">✓</span> Implementación técnica completa</li>
+          <li><span class="mv-price-card__check">✓</span> Integración con tus herramientas actuales</li>
+          <li><span class="mv-price-card__check">✓</span> Formación para tu equipo</li>
+          <li><span class="mv-price-card__check">✓</span> 30 días de soporte post-lanzamiento</li>
+        </ul>
+
+        <a href="#contacto" class="mv-btn mv-btn--primary mv-price-card__btn">
+          Cuéntame sobre tu negocio
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </article>
+
+      <article class="mv-price-card mv-price-card--side mv-reveal" data-delay="200">
+        <span class="mv-price-card__chip">ADD-ON</span>
+        <h3 class="mv-price-card__side-h3">MANTENIMIENTO MENSUAL</h3>
+        <div class="mv-price-card__side-price">97€</div>
+        <span class="mv-price-card__side-sub">al mes · sin permanencia</span>
+
+        <ul class="mv-price-card__side-list">
+          <li><span class="mv-price-card__side-ic">🔄</span> Monitoreo continuo del sistema</li>
+          <li><span class="mv-price-card__side-ic">⚙️</span> Actualizaciones automáticas</li>
+          <li><span class="mv-price-card__side-ic">🔧</span> Corrección de errores incluida</li>
+          <li><span class="mv-price-card__side-ic">📊</span> Ajustes y mejoras mensuales</li>
+          <li><span class="mv-price-card__side-ic">✉️</span> Acceso directo por email</li>
+          <li><span class="mv-price-card__side-ic">🛡️</span> Seguridad y backups diarios</li>
+          <li><span class="mv-price-card__side-ic">🚀</span> Optimización de rendimiento</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <p class="mv-pricing__note mv-reveal">
+      Sin llamadas. Sin compromisos. Solo unas preguntas por email para entender tu negocio.
+    </p>
+
+  </div>
+</section>
+
+<style>
+  .mv-pricing {
+    background: var(--mv-bg-2);
+    padding: 64px 0 56px;
+  }
+  .mv-pricing__container {
+    padding: 0 22px;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .mv-pricing__eyebrow {
+    color: var(--mv-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .mv-pricing__h2 {
+    font-size: clamp(1.7rem, 6.4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    margin: 16px auto 14px;
+    color: #0F0F1A;
+  }
+  .mv-pricing__h2-accent { color: var(--mv-accent); }
+  .mv-pricing__sub {
+    color: var(--mv-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  .mv-pricing__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-align: left;
+    margin-bottom: 26px;
+  }
+  .mv-price-card {
+    background: #fff;
+    border-radius: 22px;
+    border: 1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 16px 36px rgba(91,62,245,0.06);
+    position: relative;
+    overflow: hidden;
+    padding: 28px 22px;
+  }
+  .mv-price-card--main::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--mv-accent);
+  }
+  .mv-price-card__tag {
+    color: var(--mv-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .mv-price-card__desc {
+    font-size: 0.92rem;
+    color: var(--mv-muted);
+    line-height: 1.6;
+    margin-bottom: 26px;
+  }
+  .mv-price-card__label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--mv-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .mv-price-card__price {
+    font-size: clamp(2.3rem, 11vw, 2.8rem);
+    font-weight: 800;
+    color: var(--mv-accent);
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: -0.03em;
+  }
+  .mv-price-card__sub {
+    font-size: 0.8rem;
+    color: var(--mv-muted);
+    margin-bottom: 26px;
+    display: block;
+    line-height: 1.5;
+  }
+  .mv-price-card__list {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+  }
+  .mv-price-card__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--mv-txt);
+    line-height: 1.45;
+  }
+  .mv-price-card__check {
+    color: var(--mv-accent);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .mv-price-card__btn {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 16px 20px;
+  }
+
+  /* Card secundaria */
+  .mv-price-card--side { padding-top: 24px; }
+  .mv-price-card__chip {
+    background: rgba(91,62,245,0.08);
+    color: var(--mv-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 5px 11px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .mv-price-card__side-h3 {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--mv-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+  .mv-price-card__side-price {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+    color: var(--mv-txt);
+  }
+  .mv-price-card__side-sub {
+    font-size: 0.78rem;
+    color: var(--mv-muted);
+    display: block;
+    margin-bottom: 22px;
+  }
+  .mv-price-card__side-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mv-price-card__side-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--mv-muted);
+    line-height: 1.5;
+  }
+  .mv-price-card__side-ic {
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  .mv-pricing__note {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--mv-muted);
+    text-align: center;
+    line-height: 1.55;
+  }
+</style>
+
+<!--
+================================================================================
+  SCRIPT GLOBAL — Pega esto UNA sola vez (al final de la página).
+  Activa: reveal-on-scroll, contadores animados, pausa marquee fuera de pantalla.
+================================================================================
+-->
+<script>
+(function () {
+  'use strict';
+
+  // 1) Reveal on scroll con delay individual
+  var revealEls = document.querySelectorAll('.mv-reveal');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var d = parseInt(el.getAttribute('data-delay') || '0', 10);
+          setTimeout(function () { el.classList.add('is-visible'); }, d);
+          revealObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) { revealObs.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  // 2) Contadores animados
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function format(v, pre, suf, thousands) {
+    var s = thousands
+      ? Math.round(v).toLocaleString('es-ES')
+      : String(Math.round(v));
+    return (pre || '') + s + (suf || '');
+  }
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute('data-target'));
+    var pre = el.getAttribute('data-prefix') || '';
+    var suf = el.getAttribute('data-suffix') || '';
+    var thousands = el.hasAttribute('data-thousands');
+    var duration = 1400, start = null;
+    (function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      el.textContent = format(easeOut(p) * target, pre, suf, thousands);
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = format(target, pre, suf, thousands);
+    })(performance.now());
+  }
+  var counters = document.querySelectorAll('.mv-problem__stat-num[data-target]');
+  if (counters.length && 'IntersectionObserver' in window) {
+    var counterObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          counterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.45 });
+    counters.forEach(function (el) { counterObs.observe(el); });
+  }
+
+  // 3) Pausa el marquee cuando no está visible (evita "bug" al volver de scroll largo)
+  var marqueeTracks = document.querySelectorAll('.mv-marquee__track');
+  if (marqueeTracks.length && 'IntersectionObserver' in window) {
+    var marqueeObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+      });
+    }, { threshold: 0 });
+    marqueeTracks.forEach(function (el) { marqueeObs.observe(el); });
+  }
+
+  // 4) Reduce motion: pausa marquee si el usuario lo prefiere
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    marqueeTracks.forEach(function (el) { el.style.animationPlayState = 'paused'; });
+  }
+})();
+</script>
